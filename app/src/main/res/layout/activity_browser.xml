@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:fitsSystemWindows="true">
+    <TextView android:id="@+id/tvVia" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="8dp" android:textSize="12sp" android:textColor="@color/muted" />
+    <EditText android:id="@+id/etUrl" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="Enter address" android:inputType="textUri" android:imeOptions="actionGo"
+        android:singleLine="true" android:padding="12dp" />
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="3dp" android:visibility="gone" />
+    <WebView android:id="@+id/web" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>
