@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:fitsSystemWindows="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NETBRIDGE" android:textSize="28sp" android:textStyle="bold"
+            android:textColor="@color/primary_dark" android:letterSpacing="0.1" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Phone-to-phone internet relay" android:textColor="@color/muted"
+            android:layout_marginBottom="12dp" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/tvHeadline" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Mesh stopped" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/ink" />
+                <TextView android:id="@+id/tvRole" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/primary_dark" android:paddingTop="2dp" />
+                <TextView android:id="@+id/tvStats" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/muted" android:paddingTop="6dp" android:paddingBottom="10dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnToggle"
+                    android:layout_width="match_parent" android:layout_height="56dp" android:text="Start mesh" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SETTINGS" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="Mesh passphrase (min 8 chars, same on all devices)"
+                    app:endIconMode="password_toggle">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPass"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textPassword" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swShare"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Share my internet with the mesh" android:paddingTop="8dp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swCell"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Allow sharing over mobile data" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swAuto"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Auto-approve peers (skip per-device prompt)" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PERMISSION REQUESTS" />
+                <LinearLayout android:id="@+id/llPending" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CONNECTED DEVICES (MESH LINKS)" />
+                <LinearLayout android:id="@+id/llPeers" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LOCAL INTERNET PATHS (MULTIPATH)" />
+                <LinearLayout android:id="@+id/llPaths" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEARBY (BLUETOOTH LE)" />
+                <LinearLayout android:id="@+id/llNearby" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRANSPORTS" />
+                <LinearLayout android:id="@+id/llTransports" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnHost"
+                    style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Host / stop mesh hotspot" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnJoin"
+                    style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Join a hotspot…" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnTether"
+                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Open system tethering (hotspot / Bluetooth)" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnBt"
+                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Bluetooth settings (pair for PAN)" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnBrowser"
+            android:layout_width="match_parent" android:layout_height="56dp" android:text="Open NetBridge browser (routes via mesh)" />
+    </LinearLayout>
+</ScrollView>
